@@ -1,0 +1,19 @@
+# Lean and Lake
+/.lake/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.ir
+*.trace
+
+# Local builds and editor state
+.DS_Store
+__pycache__/
+*.py[cod]
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
