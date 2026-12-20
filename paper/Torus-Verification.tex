@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm,top=27mm,bottom=27mm,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{122439}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{495E70}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+pdftitle={One power identity on a torus},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}ONE POWER IDENTITY ON A TORUS}
+\fancyhead[R]{\small\sffamily\color{teal}VERIFICATION AND PRIORITY}
+\fancyfoot[L]{\small\sffamily\color{muted}Research audit \enspace / \enspace 20 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{teal}{\thesection}}{.55em}{}
+\titlespacing*{\section}{0pt}{1.2ex}{1.25ex}
+\setlength{\parskip}{3.2pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\bfseries\color{teal}}{.}{.55em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Pwr}{\mathrm{P}_m}
+\newcommand{\pa}[1]{\par\smallskip\textbf{\color{ink}#1}\enspace}
+\newcommand{\labeltext}[1]{\textcolor{teal}{\small\sffamily\bfseries #1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\slim}{\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\linespread{1.12}\raggedbottom
+\begin{document}
+\slim
+\newcommand{\decl}[1]{\textcolor{teal}{\texttt{\small\detokenize{#1}}}}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\bl}[1]{\par\medskip\textcolor{teal}{\sffamily\bfseries #1}\par\nobreak}
+{\fontsize{25}{30}\selectfont\bfseries\color{ink}When one power identity\\ forces addition on a torus\par}
+\medskip
+{\large\color{muted}A Lean verification and a review of priority\par}
+\bigskip
+\labeltext{SUMMARY}\par
+This note accompanies \emph{When left alternativity forces addition on tori}. It describes the Lean proof, gives a short argument for the case of one dense orbit and compares the hypotheses with earlier work. The result holds in all positive finite dimensions. Questions of priority remain open.
+
+\section{The precise claim}
+Let $\T^n=(\R/\Z)^n$ with $n\ge1$, write $x*y=F(x,y)$, and define $L_x(y)=x*y$. Choose a single integer $m\ge2$. Superscripts on maps denote iteration. The definitions that matter are
+\[
+ D(x)=L_x^{m-1}(x),\qquad L_{D(x)}=L_x^m.\tag{$\Pwr$}
+\]
+For $m=2$, the identity is $(x*x)*y=x*(x*y)$. Neither the existence of an identity element nor any division property is assumed.
+\begin{theorem}
+If $F$ is continuous and satisfies $\Pwr$, then
+\[
+  \deg D\in\{0\}\cup\{m^r:0\le r\le n\}.
+\]
+The following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item $\deg D>m^{n-1}$, equivalently $\deg D=m^n$.
+\item $F$ is homotopic to the map $(x,y)\mapsto x+y$.
+\item A homeomorphism $g$ homotopic to the identity satisfies
+$g(F(x,y))=g(x)+g(y)$ for every $x,y$.
+\end{enumerate}
+\end{theorem}
+Here degree is the determinant of the integral winding matrix. The Lean definition uses this convention directly. The code constructs lifts and proves that the matrix is independent of their choice.
+
+\pa{Why the inequality matters.} On a two-dimensional torus with $m=2$, the only possible degrees are $0,1,2,4$. At degree $4$ every such law is a group law. At degree $2$ there is a nonassociative example. The same failure occurs at $m^{n-1}$ in every dimension.
+
+Here is an explicit example. With $d$ the shortest distance on the circle of circumference one, put
+\[
+     x\diamond y=x+\tfrac14-d(y-x,\tfrac14)\pmod{1}.
+\]
+Each row retracts the circle onto the semicircle centered at $x$ and fixes $x$, so $\Pwr$ holds for every $m$. For $q=1/4$ we have $(0\diamond q)\diamond 2q=2q$ but $0\diamond(q\diamond2q)=0$. Using ordinary addition in $r$ coordinates and $\diamond$ in the others realizes degree $m^r$. A constant law gives zero.
+
+\pa{For the original question.} The projective number line supplies the circle case. The theorem explains how one rule about repeated inputs can force a global algebra. It makes no assertion that zero is invertible in a field.
+\newpage
+\section{A shorter theorem on a dense orbit}
+This proof emerged while formalizing reconstruction. It works even when the space has no coordinates, dimension, or group structure.
+
+\begin{theorem}
+Suppose $X$ is Hausdorff and $F$ is separately continuous. Let $a\in X$ and suppose $u_j=D^j(a)$, $j\ge0$, are dense in $X$. It suffices that $L_{D(x)}=L_x^m$ holds for $x$ on this one orbit. Then $F$ is commutative and associative.
+\end{theorem}
+\begin{proof}
+Write $f=L_a$. Induction gives
+\[
+ L_{u_j}=f^{m^j},\qquad u_j=f^{m^j-1}(a).
+\]
+Indeed the next input adds $(m-1)m^j$ to the exponent $m^j-1$, while the next row is the $m$th power of the current row. Consequently
+\[
+ u_i*u_j=f^{m^i+m^j-1}(a)=u_j*u_i,\qquad
+ L_{u_i}L_{u_j}=L_{u_j}L_{u_i}.
+\]
+Fix the argument of the last two maps. Both equalities now extend by density, first in one input and then the other. Equality sets are closed because $X$ is Hausdorff. Thus $x*y=y*x$ and $x*(y*z)=y*(x*z)$. Combining them gives
+\[
+ (x*y)*z=z*(x*y)=x*(z*y)=x*(y*z).\qedhere
+\]
+\end{proof}
+
+\pa{A stronger conclusion on compact spaces.}
+Under joint continuity, if $X$ is compact and has no isolated points, the operation makes $X$ a connected abelian topological group. The positive powers of $a$ are dense. The closed set $aX$ contains the tail of this orbit, hence equals $X$. Surjectivity passes to every translation by compactness. A commutative semigroup with this property has an identity and inverses. The graph of inversion is closed, so compactness gives continuity.
+
+To see connectedness, let $C$ be an open and closed set containing the identity. Compactness gives an identity neighborhood $U$ with $UC\subseteq C$. Some $u_k$ lies in $U$, so all positive powers of $u_k$ lie in $C$. They contain the tail $u_{k+j}=u_k^{\,m^j}$. Every tail is dense because there are no isolated points. Thus $C=X$.
+
+\pa{What is distinctive.} Commutation of left translations is the classical left permutability identity [9]. The structure of compact monothetic semigroups is also classical [10]. The short deduction of both associativity and commutativity from the sparse orbit hypothesis is the part for which no exact precedent surfaced.
+
+\pa{What the lemma cannot do alone.} A large degree does not by itself give a dense orbit for a general continuous map. The proof of Theorem 1 must still exploit the power law to obtain rigidity. There is no assumption of topological transitivity in that result.
+
+\bl{Lean declarations}
+\decl{dense_diagonal_separate}\quad \decl{dense_diagonal_compact}\quad \decl{finite_diagonal_cycle}
+\newpage
+\section{What the formal proof actually does}
+\pa{1. Detect the topology.} Let $A,B$ be the two integer winding matrices of $F$ and let $S_j=I+B+\cdots+B^{j-1}$. The matrix of $D$ is $E=S_{m-1}A+B^{m-1}$. Lifting the identity yields
+\[
+ B^m=B,\qquad AE=S_mA.
+\]
+The kernel of $A$ is $E$-invariant. There $E=B^{m-1}$ is idempotent. On the quotient, $A$ identifies $E$ with $S_m$ restricted to $\im A$. The relation $B^m=B$ implies that $S_m$ acts by $m$ on the fixed space of $B$ and by $1$ on its complementary eigenspaces over $\mathbb C$. The matrix argument gives the spectrum in Theorem 1 and shows that the strict degree threshold forces $A=B=I$. These equalities characterize homotopy to addition. Either a two-sided identity, or for $m=2$ nonzero degrees in both variables, already forces this outcome.
+
+\pa{2. Make the rows invertible.}
+Every row is onto by its lifted shift rule and Brouwer's theorem. Its $m^j$th powers lie in the original compact family of rows. Two sufficiently close such powers give a positive iterate uniformly close to the identity, by surjectivity. A collapsed pair could never return this way. Thus each row is a homeomorphism.
+
+\pa{3. Construct periodic approximations.}
+With a joint lift $\widetilde L_u(v)=u+v+P(u,v)$ and $P$ periodic, the power identity holds exactly upstairs. For $q$ coprime to $m$ and $z\in\Z^n$, the proof produces a row satisfying
+\[
+                 \widetilde L_u^{\,q}(v)=v+z.
+\]
+It first obtains a longer period divisible by $q$. The extra finite-order map has bounded displacement. Scaling and Newman's theorem [11] force that map to be the identity. Both the scaling argument and the prime-order theorem are part of the checked dependency chain.
+
+\pa{4. Pass from sparse powers to all powers.}
+Choose an odd prime $p\nmid m$ and $s=v_p(m^{p-1}-1)$. Modulo $p^\ell$ for $\ell\ge s$, each residue is $t+m^j$ with $0\le t<p^s$. Hence any iterate of a row of period dividing $p^\ell$ is a product of at most $p^s$ rows. This bound is independent of $\ell$. At $m=2$, $p=3$, two rows suffice.
+
+\pa{5. Take a limit.}
+Choose $\alpha$ so that the points $m^j\alpha$ modulo the lattice are dense. Approximate it on the grids $p^{-\ell}\Z^n$ using Step 3. Step 4 gives a limiting row $f$ whose powers have compact closure and whose lift has bounded deviation
+\[
+  \big\|\widetilde f^{\,i}(v)-v-i\alpha\big\|\le C
+   \qquad (i\in\Z,\ v\in\R^n).
+\]
+This passage from sparse powers to all powers supplies the uniform control usually required as an input in dynamical rigidity results [12,13].
+\newpage
+\section{How the proof closes the gap to addition}
+\pa{6. Straighten one row.}
+For a lift of the chosen $f$, the formal proof constructs a map $H$ by taking a limit superior in each coordinate.
+\[
+     H(v)_i=\limsup_{r\to\infty}\big(\widetilde f^{\,r}(v)_i-r\alpha_i\big).
+\]
+Bounded deviation makes it finite. Equicontinuity of the iterates lifts from the torus and gives continuity of $H$. Shifting the sequence by one index gives $H\widetilde f=H+\alpha$. Integer translations commute with $H$, so it descends to a continuous $h$ on the torus.
+
+\pa{7. Prove it is a homeomorphism.}
+The compact closure $G$ of the powers acts on the torus. The relation for $h$ defines a continuous epimorphism $\rho:G\to\T^n$ satisfying
+\[
+ h(gx)=h(x)+\rho(g).
+\]
+The image is compact and contains a dense set. Lift the coordinate lines in the torus through $\rho$ and add their lifts to get a continuous map $s:\R^n\to G$ with $\rho s=\pi$, the standard projection [14]. The formalization derives this lifting property from separation by continuous characters, which it proves using the Peter--Weyl theorem.
+
+For fixed $x_0$, let $S(v)=s(v)x_0$ and choose $w$ with $\pi w=h(x_0)$. Write $H(v)=v+b(\pi v)$. Then
+\[
+ T(v)=w+v-b(S(v)),\qquad \pi T(v)=S(v),\qquad H(T(v))=w+v .
+\]
+The map $T$ differs from the identity by a bounded continuous term, so Brouwer gives surjectivity. The last equality now gives injectivity of $H$, and its shift rule gives injectivity of $h$. Surjectivity and compactness finish this step.
+
+\pa{8. Recover the entire operation.}
+Suppose $f=L_a$. Translate $h$ to a coordinate $g$ such that $g(a)=\pi\alpha$. On the orbit $u_j=D^j(a)$ we have
+\[
+ g(u_j)=m^j\pi\alpha,\qquad g(F(u_j,y))=g(u_j)+g(y).
+\]
+The first relation gives density. Continuity extends the second to all $x,y$.
+
+\pa{Difference from the manuscript.}
+The paper uses averages, interpolation on a lattice and characters of the resulting action. Lean verifies the route above. Its compact group and fixed point arguments are fully discharged. The code also gives an independent one-dimensional proof via translation numbers and recurrence.
+
+\bl{Lean declarations}
+\decl{Family.compact_drift}\quad \decl{homeo_of_section}\quad \decl{torus_rigidity}
+\newpage
+\section{The closest results in the literature}
+\bl{Hofmann's actual hypotheses}
+The closest historical source is Karl Heinrich Hofmann's 1958 paper [1]. Its terminology is easy to misread. The correction on p.~155 of the original German volume is particularly important. Compare the later account by Strambach [3].
+
+\pa{The circle.}
+In (1.2), p.~126, Hofmann defines a concentration condition. There must be nonidentity elements arbitrarily close to the identity that generate associative semigroups. For each such element, \emph{every} bracketing of any given positive power agrees. His (6.4)(b), pp.~138--139, gives the circle group in the compact connected one-dimensional setting. The preceding argument invokes local right cancellation in (6.1). The safe comparison is with circle loops, where cancellation is automatic. It would overstate his hypotheses to say that he needs associative powers at every point.
+
+\pa{Higher dimensions.}
+On p.~155 Hofmann explicitly relates his word \emph{alternativ} to Bruck's \emph{diassociative}. Each pair of elements must lie in a group. His (8.29)--(8.30) also use commutativity and a local hypothesis. In 1962, Corollary II.1 [2] gives associativity for compact commutative diassociative divisible loops. A unital torus loop has onto positive power maps by their nonzero degree, so this is a genuine previously known special case.
+
+\pa{The logical gap.}
+A single law $\Pwr$ yields a sequence of translation identities at $m^j$. It does not algebraically imply that all powers associate, even in a finite loop. The example on the next page verifies that distinction. Proving a dense family of associative powers or both divisions from the torus hypotheses would itself require an argument.
+
+\bl{Three other routes to the same conclusion}
+\pa{Lie groups of translations.}
+Nagy and Strambach [4] study circle loops and torus loops under restrictions on the group generated by translations. Compactness of the family $\{L_x\}$ gives no general license to assume the generated group is Lie or locally compact.
+
+\pa{Analytic local loops.}
+The right alternative identity characterizes the analytic geodesic local loops of flat connections [7]. For a unital analytic circle operation, pass to the opposite operation and use a local affine coordinate in dimension one. Local associativity extends by analyticity. This is a deduction for a special case, with much more regularity than continuity.
+
+\pa{Power alternativity.} Kiechle [5] gives identities covering all integer powers. Ormes and Vojt\v{e}chovsk\'y [6] show how weak even two alternative laws can be in abstract loops. Neither supplies the topological step in Theorem 1.
+
+\newpage
+\section{Which conclusions follow from earlier work?}
+\bl{The degree threshold}
+The sources checked contain no match for the implication from continuity, one fixed power identity and maximal degree to a homeomorphic conjugacy in every positive finite dimension. An earlier result with a homotopy assumption in place of the degree bound would also be relevant, by the calculation in Section~3.
+
+\bl{Reconstruction once a conjugacy exists}
+For a prescribed $D$ of degree $m^n$, a compatible operation exists precisely when $D$ is conjugate to $x\mapsto mx$. Once $hD=mh$ and the operation has been straightened, the centralizer issue is classical. Walters [8, \S4, Corollary 2] implies that every continuous onto map commuting with multiplication by $m$ on a torus is affine. Multiplication by $m$ is strongly mixing. Thus the transition between two conjugacies is $z\mapsto Az+t$ with $A\in\mathrm{GL}(n,\Z)$ and $(m-1)t=0$.
+
+The linear part cancels upon pulling back addition. As $t$ varies over the fixed points, the possibilities are
+\[
+ F_t(x,y)=h^{-1}\big(h(x)+h(y)+t\big),\qquad (m-1)t=0.
+\]
+There are exactly $(m-1)^n$ of them. The count is a short consequence of known rigidity once conjugacy is available. The Lean proof also obtains the count independently assuming only that $D$ is conjugate to multiplication by $m$, using the dense-orbit argument.
+
+\bl{A finite test separating the hypotheses}
+For any $m\ge2$, take $\Z/(2m)\times\Z/m$ and set
+\[
+ (a,u)*(b,v)=(a+b,\ u+v+\mathbf1_{\{a=-1\}}\,\overline b).
+\]
+Here $\overline b$ is reduction modulo $m$. The law has a two-sided identity and both divisions. Lean proves that for any $r>0$ the identity $\mathrm P_r$ holds exactly when
+\[
+                   m\mid r \quad\text{or}\quad r\equiv1\pmod{2m}.
+\]
+At $m=2$, set $x=(1,0)$ and $y=x*(x*x)=(3,0)$. Then $y*x=(0,1)$, whereas $x*y=(0,0)$. So the repeated-input law can hold while fourth powers disagree. This rules out a purely algebraic inference to monassociativity. The example by itself says nothing about accumulation at a circle identity.
+
+\bl{Lean declarations}
+\decl{torus_realization}\quad \decl{torus_exact_count}\quad \decl{FiniteExample.exponent_criterion}
+\newpage
+\section{The projective line and the original question}
+In the angle chart $t\in\R/\Z$, put
+\[
+   P(t)=[\sin(\pi t):\cos(\pi t)].
+\]
+Zero corresponds to $0$, infinity to a half-turn. Reciprocal is the coordinate swap, represented by $t\mapsto 1/2-t$. Positive and negative divergence meet at one projective point. Direction and the rate of approach remain properties of a path.
+
+\bl{What forces the tangent formula}
+Suppose a continuous operation on the real projective line satisfies
+$(x*x)*y=x*(x*y)$. It is enough to know
+\[
+                  x*x=\frac{2x}{1-x^2}
+        \qquad(x\in\R,\ x\ne\pm1).
+\]
+Continuity supplies the omitted inputs $1,-1,\infty$. In angle coordinates the diagonal is doubling. The count $(m-1)^n$ at $m=2$ is one. The entire operation is therefore
+\[
+ \boxed{[a:b]*[c:d]=[ad+bc:bd-ac].}
+\]
+Lean proves the chart homeomorphism, this uniqueness statement, and the computations $100*0.01=\infty$, $\infty*1=-1$, and $\infty*\infty=0$. The symbol $*$ denotes this particular projective law.
+
+\bl{Precisely how much freedom is left}
+For a continuous left-alternative operation, the three conditions
+\[
+                 x*0=x,\qquad x*(-x)=0,\qquad x*(1/x)=\infty
+\]
+allow nonlinear coordinates. Here $1/x$ denotes the projective swap at every point, including zero and infinity. In angle coordinates the operation equals $h^{-1}(h(t)+h(u))$, where $h$ fixes zero, is odd, and commutes with a half-turn. Small nonzero perturbations $h(t)=t+\epsilon\sin(4\pi t)$ with $|\epsilon|<1/(4\pi)$ supply explicit different laws. Requiring rational rows selects the displayed projective law. The formal argument even allows the rationality test to be confined to nonzero finite row parameters.
+
+\bl{A sharper circle criterion for other exponents}
+For $k=m-1$, a continuous $\Pwr$ law on the circle is conjugate to addition if and only if some $L_a^k$ has no fixed point. The exponent here matters. For $k>1$ the rule $F(x,y)=y+1/k$ has no fixed point in any row, satisfies $\mathrm P_{k+1}$ and fails associativity. Its $k$th row iterates are all the identity.
+
+\bl{Lean declarations}
+\decl{tangent_diagonal_forces_law}\quad \decl{rational_rows_unique}\quad \decl{circle_free_power_iff}
+\newpage
+\section{What the verifier checked}
+\bl{Build record}
+The final clean run used Lean 4.35.0-rc3 and the pinned Mathlib revision in the source package. It elaborated 45 proof modules and their aggregate. The audit scanned 1,057 declarations, including 891 theorem declarations. This number includes generated helper lemmas and the adapted fixed point proof. It measures audit coverage.
+
+\texttt{Audit.lean} traverses the dependencies of each project theorem with Lean's own axiom collector. It rejects project axioms and dependencies outside \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The transitive checks include proofs imported from other libraries. The clean run produced no warnings or errors. The main result has no additional assumption about compact group actions, character separation or fixed points.
+
+\bl{Proof map}
+\begin{tabular}{@{}p{.36\linewidth}p{.60\linewidth}@{}}
+\textbf{Claim} & \textbf{Entry point in the Lean sources}\\[3pt]
+Degree spectrum and threshold & \decl{diagonal_degree_spectrum}, \decl{torus_rigidity}\\[3pt]
+Examples at the boundary & \decl{Sharpness.sharp_threshold}\\[3pt]
+Identity or quasigroup & \decl{torus_unital}, \decl{torus_quasigroup}\\[3pt]
+Power-map reconstruction & \decl{torus_realization}, \decl{torus_count_of_realizable}\\[3pt]
+Uniform limit and diagnostic & \decl{scalingLimit_bound}, \decl{scalingLimit_diagnostic}\\[3pt]
+Smooth conjugacy in lifts & \decl{smooth_rigidity}\\[3pt]
+Circle and projective law & \decl{circle_rigidity}, \decl{rational_rows_formula}
+\end{tabular}
+
+\bl{What these statements mean}
+For $\widetilde D(v)=mv+b(v)$ with $\norm b\le M$, the code proves uniform convergence to $K$ and
+\[
+ \left\|K(v)-m^{-j}\widetilde D^{\,j}(v)\right\|
+ \le \frac{M}{(m-1)m^j}.
+\]
+The descended map is injective exactly when a compatible law exists. This is a bound on coordinates. It gives no uniform error guarantee after inversion without additional control of the inverse.
+
+The smooth result is formulated for a $C^r$ joint lift, for each finite integer $r\ge1$. It produces $C^r$ lifts of the conjugacy and inverse. A derivative-range argument replaces the use of Sard's theorem in the original paper. The formalization does not separately develop the equivalence with a manifold-atlas definition of smoothness or identify the determinant convention with singular-homology degree.
+
+\bl{Reproducibility}
+The repository contains the source, dependency pins, license and adaptation notes for the cubical fixed point proof, the clean rebuild script and the full verification log. A fresh build needs the external libraries. The run here used locally staged copies of the pinned dependencies. The proof uses \source{https://github.com/adbrw/HS_proof/tree/5dee3407a627f35a2cdeb0a34ac9e0f1ee98f862/HSFormal/Newman}{HSFormal} for Newman's theorem, \source{https://github.com/TauCetiProject/TauCeti/tree/c7af81f021f76fa11afcd61c894e5fc861ab6e78/TauCeti/RepresentationTheory/Compact}{Tau Ceti} for Peter--Weyl and a port of \source{https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838}{harfe's cubical proof} for Brouwer.
+
+\newpage
+\section{Scope of the literature search}
+\bl{The result under review}
+\begin{quote}\itshape
+We prove that a continuous binary operation on a finite-dimensional torus satisfying one fixed power identity is conjugate to addition exactly at maximal diagonal degree. We determine the degree spectrum, give sharp counterexamples, and characterize the power maps that occur in the maximal case. We also give a criterion on Hausdorff spaces using one dense diagonal orbit.
+\end{quote}
+
+\pa{Main question.} The precise implication from $\Pwr$ and degree to global conjugacy, including the passage from sparse powers to uniform control. A reader seeking to establish priority should start with this implication. A precedent covering arbitrary unital operations could already narrow the claim substantially, even if it omitted the degree reduction.
+
+\pa{Related questions.} The sharp spectrum, the compact connected group criterion from one orbit, and the fixed-iterate test on the circle. The finite family is useful evidence about the hypotheses. No priority claim is made for its construction.
+
+\pa{Established ingredients.} Projective infinity, the tangent addition formula, rotation numbers, the existence of sparse dense orbits [16], the rescaled-iterate technique [15], lifting of one-parameter subgroups [14] and affine centralizer rigidity [8] all have older foundations. The reconstruction count is most valuable as an application.
+
+\bl{How the search was conducted}
+The search covered publisher pages, original scans, full-text web and arXiv searches, and forward citations in OpenAlex. Searches included left and right alternativity, monoassociativity, power alternativity, torus loops, topological quasigroups, dense cyclic semigroups, square-map determination, commuting translations, affine centralizers and equicontinuous torus dynamics. German searches used \emph{monassoziativ}, \emph{potenzassoziativ}, \emph{Torusgruppe} and \emph{schwache Assoziativit\"atsforderungen}.
+
+The OpenAlex responses for [1], [2] and [8] returned 16, 3 and 27 citing records respectively. These are database snapshots. Screening a record and reading the full article are different levels of evidence.
+
+\bl{What could still change the verdict}
+Priority remains open in older non-indexed literature, in Hofmann's 1961 Tulane notes, in the full text of the 1990 Hofmann--Strambach survey, especially \S IX.3, and in the portions of Nagy--Strambach beyond the available previews. No exhaustive MathSciNet or zbMATH search is claimed. Contributions identifying earlier formulations or missing hypotheses are welcome in the \href{https://github.com/michaelelliot/axiom-zero/issues}{project issue tracker}.
+\newpage
+\linespread{1.09}\selectfont\section{Selected sources and precise pointers}
+{\small
+The links below lead to original articles, scans or author copies where available. The book and survey pointers identify the limits of access.
+
+\bl{Loops and associativity}
+[1] K. H. Hofmann, \source{https://doi.org/10.1007/BF01558580}{Topologische Loops mit schwachen Assoziativit\"atsforderungen}, \emph{Math. Z.} 70 (1958), 125--155. \source{https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0070/PPN266833020_0070.pdf\#page=136}{G\"ottingen scan}, PDF pp.~136--166. Check (1.1)--(1.3), (6.1)--(6.4), (8.29)--(8.30) and p.~155.
+
+[2] K. H. Hofmann, \source{https://doi.org/10.1090/S0002-9947-1962-0138700-4}{Connected abelian groups in compact loops}, \emph{Trans. Amer. Math. Soc.} 104 (1962), 132--143. Propositions 2.2, 2.4 and Corollary II.1.
+
+[3] K. Strambach, \source{https://www.heldermann-verlag.de/jlt/jlt02/STRAMPL.PDF}{Karl Heinrich Hofmann und die Geometrie}, \emph{Seminar Sophus Lie} 2 (1992), 279--293, especially p.~283.
+
+[4] P. T. Nagy and K. Strambach, \source{https://doi.org/10.1515/9783110900583}{Loops in Group Theory and Lie Theory} (2002). \source{https://api.pageplace.de/preview/DT0400.9783110900583_A19981680/preview-9783110900583_A19981680.pdf}{Authors' overview}, pp.~7--9, on \S\S18 and 20. See also the \source{https://www.heldermann.de/SSPM/SSPM08/sspm08.htm}{1990 survey contents}.
+
+[5] H. Kiechle, \source{https://emis.de/ft/27481}{Relatives of K-loops}, \emph{Comment. Math. Univ. Carolin.} 41 (2000), 301--323, (2.1)--(2.2) and \S6.
+
+[6] N. Ormes and P. Vojt\v{e}chovsk\'y, \source{https://cs.du.edu/~petr/data/papers/powers_and_alternative_laws.pdf}{Powers and alternative laws}, \emph{Comment. Math. Univ. Carolin.} 48 (2007), 25--40, Theorem 6.3.
+
+[7] J. Mostovoy, J. M. P\'erez-Izquierdo and I. P. Shestakov, \source{https://arxiv.org/abs/1307.7635}{Hopf algebras in non-associative Lie theory} (2014), preprint p.~7. Compare J. Kozma, \source{https://acta.bibl.u-szeged.hu/15293/1/math_055_fasc_001_002_021-031.pdf}{Loops with and without subloops} (1991), Theorem 3(b), for a restricted family.
+
+\bl{Dynamics and compact groups}
+[8] P. Walters, \source{https://doi.org/10.1090/S0002-9947-1968-0224737-9}{Topological conjugacy of affine transformations of tori}, \emph{Trans. Amer. Math. Soc.} 131 (1968), 40--50, \S4, Corollary 2, p.~47.
+
+[9] J. Je\v{z}ek and T. Kepka, \source{https://dml.cz/handle/10338.dmlcz/101965}{Permutable groupoids}, \emph{Czechoslovak Math. J.} 34 (1984), 396--410, \S1.
+
+[10] A. B. Paalman-de Miranda, \source{https://ir.cwi.nl/pub/12973/12973D.pdf}{Topological Semigroups}, 3rd ed. (1976), III, \S\S3.1, 3.4. Secondary account of the work of Hewitt and Koch on compact monothetic semigroups.
+
+[11] M. H. A. Newman, A theorem on periodic transformations of spaces (1931). See J. Pardon, \source{https://arxiv.org/abs/1811.08748}{Totally disconnected groups (not) acting on two-manifolds}, p.~2.
+
+[12] C. Bonatti and B. Kolev, \source{https://arxiv.org/abs/math/0303261}{Surface homeomorphisms with zero dimensional singular set}, Theorem 5.4, on regular homeomorphisms of the two-torus.
+
+[13] T. J\"ager, \source{https://arxiv.org/abs/0803.2428}{Linearisation of conservative toral homeomorphisms}, Proposition A. Bounded deviation yields a semiconjugacy on minimal sets in the specified setting.
+
+[14] K. H. Hofmann, S. A. Morris and M. Stroppel, \source{https://sidneymorris.net/Morris112.pdf}{Locally compact groups, residual Lie groups, and varieties generated by Lie groups} (1996), Lemma 2.14(i), p.~81.
+
+[15] S. Das and J. A. Yorke, \source{https://arxiv.org/abs/1512.03171}{Indestructible dynamics of torus maps}, equation (5). See also P. Boyland, \source{https://arxiv.org/abs/math/0411292}{Semiconjugacies to angle-doubling}.
+
+[16] D. Dikranjan and D. Shakhmatov, \source{https://arxiv.org/abs/1012.4177}{A Kronecker--Weyl theorem for subsets of abelian groups}, Theorem 2.4 and Corollary 3.5.
+}
+\end{document}

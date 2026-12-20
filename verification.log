@@ -1,0 +1,148 @@
+Rebuilding 45 modules and the aggregate from source.
+Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+OK Torus.DenseOrbit
+OK Torus.Digits
+OK Torus.Closure
+OK Torus.Integral
+OK Torus.Iteration
+OK Torus.Dense
+OK Torus.Degree
+OK Torus.Harfe.cubical_sperner_prep
+OK Torus.Straighten
+OK Torus.Lift
+OK Torus.RatRank
+OK Torus.Propagate
+OK Torus.Separate
+OK Torus.Counterexample
+OK Torus.Reconstruction
+OK Torus.Harfe.cubical_sperner
+OK Torus.Homology
+OK Torus.Winding
+OK Torus.Projective
+OK Torus.Harfe.apply_cubical_sperner
+OK Torus.Periodic
+OK Torus.DenseLaw
+OK Torus.Sharpness
+OK Torus.FixedPoint
+OK Torus.Newman
+OK Torus.Brouwer
+OK Torus.Averaging
+OK Torus.Compact
+OK Torus.Quasigroup
+OK Torus.Section
+OK Torus.RegularInverse
+OK Torus.Semi
+OK Torus.FixedPower
+OK Torus.Rigidity
+OK Torus.Free
+OK Torus.Main
+OK Torus.Parameters
+OK Torus.Homogeneous
+OK Torus.Rational
+OK Torus.Separation
+OK Torus.RationalDegree
+OK Torus.Verified
+OK Torus.Limit
+OK Torus.LiftHomeo
+OK Torus.Smooth
+OK Torus
+Checking theorem dependencies...
+def TorusProof.diagonal.{u_1} : {X : Type u_1} → (X → X → X) → ℕ → X → X :=
+fun {X} F m x => (F x)^[m - 1] x
+def TorusProof.Winding.diagonal : {ι : Type} → ℕ → (Tor ι → Tor ι → Tor ι) → Tor ι → Tor ι :=
+fun {ι} m F x => (F x)^[m - 1] x
+def TorusProof.Winding.degree : {ι : Type} → [Fintype ι] → [DecidableEq ι] → (d : Tor ι → Tor ι) → Continuous d → ℤ :=
+fun {ι} [Fintype ι] [DecidableEq ι] d hd => ⋯.choose.det
+def TorusProof.Winding.Profile : {ι : Type} →
+  [Fintype ι] → (Tor ι → Tor ι → Tor ι) → Matrix ι ι ℤ → Matrix ι ι ℤ → Prop :=
+fun {ι} [Fintype ι] F A B =>
+  ∃ L,
+    Continuous L ∧
+      (∀ (x y : V ι), proj (L (x, y)) = F (proj x) (proj y)) ∧
+        ∀ (x y : V ι) (a b : Z ι), L (x + inc a, y + inc b) = L (x, y) + inc (A.mulVec a + B.mulVec b)
+def TorusProof.Winding.StandardProduct : {ι : Type} → (Tor ι → Tor ι → Tor ι) → Prop :=
+fun {ι} F =>
+  ∃ g,
+    (∀ (x y : Tor ι), g (F x y) = g x + g y) ∧
+      { toFun := ⇑g, continuous_toFun := ⋯ }.Homotopic (ContinuousMap.id (Tor ι))
+TorusProof.Winding.torus_rigidity {ι : Type} [Fintype ι] [DecidableEq ι] {F : Tor ι → Tor ι → Tor ι} {m : ℕ}
+  [Nonempty ι] (hF : Continuous (Function.uncurry F)) (hm : 2 ≤ m)
+  (hp : ∀ (x : Tor ι), F ((F x)^[m - 1] x) = (F x)^[m]) :
+  ↑m ^ (Fintype.card ι - 1) < degree (Winding.diagonal m F) ⋯ ↔
+    ∃ g,
+      (∀ (x y : Tor ι), g (F x y) = g x + g y) ∧
+        { toFun := ⇑g, continuous_toFun := ⋯ }.Homotopic (ContinuousMap.id (Tor ι))
+TorusProof.Winding.torus_realization {ι : Type} [Fintype ι] [DecidableEq ι] {m : ℕ} [Nonempty ι] {D : Tor ι → Tor ι}
+  (hm : 2 ≤ m) (hD : Continuous D) (hd : degree D hD = ↑m ^ Fintype.card ι) :
+  (∃ F,
+      Continuous (Function.uncurry F) ∧
+        (∀ (x : Tor ι), F (TorusProof.diagonal F m x) = (F x)^[m]) ∧ TorusProof.diagonal F m = D) ↔
+    ∃ h, ∀ (x : Tor ι), h (D x) = m • h x
+TorusProof.Winding.torus_count_of_realizable {ι : Type} [Fintype ι] [DecidableEq ι] {m : ℕ} [Nonempty ι]
+  {D : Tor ι → Tor ι} (hm : 2 ≤ m) (hD : Continuous D) (hd : degree D hD = ↑m ^ Fintype.card ι)
+  (hex :
+    ∃ F,
+      Continuous (Function.uncurry F) ∧
+        (∀ (x : Tor ι), F (TorusProof.diagonal F m x) = (F x)^[m]) ∧ TorusProof.diagonal F m = D) :
+  Nat.card
+      { F //
+        Continuous (Function.uncurry F) ∧
+          (∀ (x : Tor ι), F (TorusProof.diagonal F m x) = (F x)^[m]) ∧ TorusProof.diagonal F m = D } =
+    (m - 1) ^ Fintype.card ι
+TorusProof.dense_diagonal_separate.{u_1} {X : Type u_1} {F : X → X → X} {m : ℕ} [TopologicalSpace X] [T2Space X]
+  (hm : 2 ≤ m) (hL : ∀ (x : X), Continuous (F x)) (hR : ∀ (y : X), Continuous fun x => F x y) (a : X)
+  (hp :
+    ∀ (j : ℕ),
+      F (TorusProof.diagonal F m ((TorusProof.diagonal F m)^[j] a)) = (F ((TorusProof.diagonal F m)^[j] a))^[m])
+  (hd : DenseRange fun j => (TorusProof.diagonal F m)^[j] a) :
+  (∀ (x y : X), F x y = F y x) ∧ ∀ (x y z : X), F (F x y) z = F x (F y z)
+TorusProof.circle_free_power_iff {F : AddCircle 1 → AddCircle 1 → AddCircle 1} {k : ℕ} (hk : 0 < k)
+  (hF : Continuous (Function.uncurry F)) (hp : ∀ (x y : AddCircle 1), F ((F x)^[k] x) y = (F x)^[k + 1] y) :
+  (∃ a, ∀ (y : AddCircle 1), (F a)^[k] y ≠ y) ↔ ∃ h, ∀ (x y : AddCircle 1), h (F x y) = h x + h y
+TorusProof.projective_classification {F : AddCircle 1 → AddCircle 1 → AddCircle 1} {m : ℕ} (hm : 2 ≤ m)
+  (hF : Continuous (Function.uncurry F)) (hp : ∀ (x : AddCircle 1), F (TorusProof.diagonal F m x) = (F x)^[m]) :
+  ProjectiveRules F ↔ ∃ h, (∀ (x y : AddCircle 1), h (F x y) = h x + h y) ∧ AngleSymmetries h
+'TorusProof.Winding.torus_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.torus_homotopy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.torus_max_degree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.torus_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.torus_quasigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.torus_partial_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.diagonal_degree_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.torus_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.torus_count_of_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.torus_exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.torus_square_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.dense_diagonal_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.dense_diagonal_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.finite_diagonal_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.circle_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.circle_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.circle_free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.circle_free_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.circle_free_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.fixed_point_free_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.projective_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.projective_nonuniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.projective_associative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Homogeneous.projective_square_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Homogeneous.tangent_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.FiniteExample.exponent_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.FiniteExample.compact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Sharpness.sharp_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.scalingLimit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.uniform_rescaledIterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.scalingLimit_diagnostic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.scalingLimit_square_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.newman_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.parameters_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.separateCharacters_pw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.ballFixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Homogeneous.tangent_diagonal_forces_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Homogeneous.fractional_rows_force_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Homogeneous.rational_inverse_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Homogeneous.rational_rows_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Homogeneous.rational_rows_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.smooth_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusProof.Winding.scalingLimit_injective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Scanned 1057 declarations from 45 project modules. All 891 theorem declarations (including generated lemmas) passed the axiom allowlist.

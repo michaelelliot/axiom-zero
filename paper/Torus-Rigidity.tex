@@ -1,0 +1,637 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{122439}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{495E70}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+pdftitle={When left alternativity forces addition on tori},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}LEFT ALTERNATIVITY ON TORI}
+\fancyhead[R]{\small\sffamily\color{teal}RESEARCH NOTE}
+\fancyfoot[L]{\small\sffamily\color{muted}Draft for review \enspace / \enspace 20 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{teal}{\thesection}}{.55em}{}
+\titlespacing*{\section}{0pt}{1.2ex}{1.25ex}
+\setlength{\parskip}{3.2pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\bfseries\color{teal}}{.}{.55em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Pwr}{\mathrm{P}_m}
+\newcommand{\pa}[1]{\par\smallskip\textbf{\color{ink}#1}\enspace}
+\newcommand{\labeltext}[1]{\textcolor{teal}{\small\sffamily\bfseries #1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\slim}{\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\linespread{1.065}\raggedbottom
+\begin{document}
+\slim
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}When left alternativity forces\\addition on tori\par}
+\vspace{7pt}
+\labeltext{ABSTRACT}\quad
+Let $F$ be a continuous binary operation on the $n$-torus satisfying
+$x*(x*y)=(x*x)*y$. We show that its squaring map $x\mapsto x*x$ has
+degree in $\{0\}\cup\{2^r:0\le r\le n\}$. The largest degree occurs precisely when
+a homeomorphism carries $F$ to torus addition. In particular, every such
+operation with a two-sided identity is an abelian group law. At maximal degree the squaring map uniquely determines the whole operation.
+The proof also works for a fixed higher power. We construct
+periodic left translations whose entire sets of iterates lie in one compact
+family.
+\par\medskip
+\section{The question and the result}
+On a circle, fix a continuous rule $x*y$ for combining two points. Suppose
+that the two ways of grouping three inputs agree whenever the first two
+coincide. Can they disagree for three distinct inputs? The answer depends
+on how often the output winds around the circle as the two inputs move
+together. Two turns force a group. One turn allows a counterexample.
+
+Write $\T^n=\R^n/\Z^n$, $n\ge1$, and call $L_x(y)=F(x,y)=x*y$ the row at $x$. Superscripts
+on maps mean iteration. Fix \emph{one} integer $m\ge2$, set
+$D(x)=L_x^{m-1}(x)$ and impose
+\begin{equation}
+                    L_{D(x)}=L_x^m \qquad(x\in\T^n). \tag{$\Pwr$}\label{pow}
+\end{equation}
+For $m=2$ this is the left alternative law. For $m=3$, for instance, it says
+$(x*(x*x))*y=x*(x*(x*y))$. There is no convention about unspecified powers
+of elements.
+\begin{theorem}\label{main}
+Suppose $F:\T^n\times\T^n\to\T^n$ is continuous and satisfies \eqref{pow}.
+Then
+\[
+               \deg D\in\{0\}\cup\{m^r:0\le r\le n\}.
+\]
+The following conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item $\deg D>m^{n-1}$, or equivalently $\deg D=m^n$.
+\item $F$ is homotopic to $(x,y)\mapsto x+y$.
+\item There is a homeomorphism $h:\T^n\to\T^n$, homotopic to the identity,
+with $h(F(x,y))=h(x)+h(y)$.
+\end{enumerate}
+\end{theorem}
+A two-sided identity implies condition 2 by restricting $F$ to the two
+coordinate tori through that identity. Conversely, condition 3 produces an
+identity $h^{-1}(0)$ and inverses $h^{-1}(-h(x))$. Neither cancellation nor
+a group of translations is part of the hypotheses.
+
+\pa{A consequence for reconstruction.}
+When $m=2$, two such operations of maximal degree must agree everywhere
+if they agree on the diagonal. For instance, on $\R/\Z$ the data
+$x*x=2x$ force $x*y=x+y$. Section 7 gives the precise count for every
+$m$. Readers interested in the projective line can go directly to
+Sections 8 and 9 for the application and a shorter circle proof.
+
+\newpage
+\section{The degree of the diagonal}
+Let $A,B$ be the integer matrices induced on first integral homology by
+varying the first or the second argument of $F$, respectively. They are
+independent of the fixed argument by connectedness. Let $E=D_*$. Recall
+that a torus self-map inducing $M$ has degree $\det M$. Indeed a lift
+differs from $z\mapsto Mz$ by a periodic function, and straight-line
+interpolation gives a homotopy. The same lift argument shows that
+condition 2 is equivalent to $A=B=I$.
+
+\begin{lemma}\label{mat}
+Under \eqref{pow}, $\det E$ has the values allowed in Theorem~\ref{main}.
+If $\det E=m^n$, then $A=B=I$.
+\end{lemma}
+\begin{proof}
+Put $S=I+B+\cdots+B^{m-2}$ and $H=S+B^{m-1}$. Computing the
+matrices in the two arguments of \eqref{pow} gives
+\begin{equation}
+ E=SA+B^{m-1},\qquad B^m=B,\qquad AE=HA. \label{matrices}
+\end{equation}
+In fact $L_x^j(y)$ has matrices $(\sum_{i=0}^{j-1}B^i A,B^j)$, by induction.
+Work over $\mathbb C$. The polynomial $t^m-t$ has simple roots, so $B$
+is diagonalizable with eigenvalues zero or $(m-1)$st roots of unity.
+Thus $H$ has eigenvalue $m$ on $\Fix(B)$ and acts as the identity on
+the sum of the other eigenspaces.
+
+The space $\ker A$ is $E$-invariant. On it $E$ agrees with the idempotent
+$B^{m-1}$. On the quotient by $\ker A$, the map $A$ identifies the induced
+operator with $H$ restricted to $\im A$. Hence the eigenvalues of $E$
+belong to $\{0,1,m\}$. If all are $m$, then $\ker A=0$ and $H=mI$,
+so $B=I$. Now $E=mI=(m-1)A+I$, giving $A=I$.
+\end{proof}
+
+\pa{Sharpness.}
+For $0\le r\le n$, take ordinary addition on $r$ coordinates and
+$x*y=x$ on the others. This gives degree $m^r$. A constant coordinate
+gives degree zero. All of these examples satisfy \eqref{pow}.
+
+Even at degree $m^{n-1}$, associativity can fail. On $\T=\R/\Z$ let
+$p$ be the continuous periodic function specified on $[-1/2,1/2]$ by
+\[
+ p(t)=\begin{cases}
+ t,&|t|\le1/4,\\
+ \operatorname{sgn}(t)(1/2-|t|),&1/4\le |t|\le1/2 .
+ \end{cases}
+ \qquad x*y=x+p(y-x)\pmod1.
+\]
+Each $L_x$ is a retraction onto the closed arc of radius $1/4$ centred at $x$.
+Thus $L_x^2=L_x$ and $D=\id$ for every $m\ge2$. Nevertheless
+\[
+ (0*{\tfrac14})*{\tfrac12}={\tfrac12},
+ \qquad 0*({\tfrac14}*{\tfrac12})=0.
+\]
+Take its product with addition in the other $n-1$ coordinates. This also
+explains why one fixed-point-free translation alone will not suffice in
+dimensions greater than one.
+
+\pa{Why degree matters.}
+In dimension one, degree is the signed number of turns made over one
+period. Thus $\deg D=2$ specifies only the difference
+$\widetilde D(t+1)-\widetilde D(t)=2$. The theorem forces the much
+stronger conclusion that $D$ is a two-sheeted covering map, even though
+a general continuous map of degree two can fold or collapse intervals.
+
+\newpage
+\section{Periodic translations with prescribed drift}
+In Sections 3--6 assume $A=B=I$. Each $L_x$ is onto by degree. The
+family $\mathcal L=\{L_x:x\in\T^n\}$ is compact in the uniform topology,
+and \eqref{pow} gives
+\begin{equation}
+ L_{D^j(x)}=L_x^{m^j},\qquad D^j(x)=L_x^{m^j-1}(x). \label{iterate}
+\end{equation}
+For the second identity, the induction step adds $(m-1)m^j$ to the
+current exponent $m^j-1$, using the first identity. For $f=L_x$ and $b>a\ge1$,
+surjectivity gives $d_\infty(f^{b-a},\id)=d_\infty(f^b,f^a)$. Taking
+two arbitrarily close members of $(f^{m^j})_{j\ge0}$ shows that positive
+iterates approach the identity uniformly. This implies injectivity of $f$,
+since a pair collapsed by $f$ stays collapsed. Every row is therefore a
+homeomorphism.
+
+Choose a continuous lift
+$\widetilde L_u(v)=u+v+P(u,v)$ with $P$ periodic in both variables, and
+write $\widetilde D(u)=\widetilde L_u^{\,m-1}(u)$. Then
+\begin{equation}
+       \widetilde L_{\widetilde D(u)}=\widetilde L_u^{\,m}.
+       \label{exact}
+\end{equation}
+The difference of the two sides is a constant integer vector.
+Since $\widetilde D(u)-u=(m-1)u+O(1)$, some $u$ satisfies
+$\widetilde D(u)=u$. Evaluating at this $u$ with $v=u$ kills the
+difference. Here and below, a continuous bounded perturbation of an
+invertible linear map of $\R^n$ is onto, by Brouwer's fixed point theorem
+applied to $z\mapsto M^{-1}(w-b(z))$ on a sufficiently large ball.
+
+\begin{lemma}\label{period}
+For $q\ge1$ coprime to $m$ and $\beta\in q^{-1}\Z^n$ there exists
+$u\in\R^n$ with $\widetilde L_u^{\,q}(v)=v+q\beta$ for all $v$.
+\end{lemma}
+\begin{proof}
+Take $k\ge1$ with $q\mid N=m^k-1$. Solve
+$\widetilde D^{\,k}(u)-u=N\beta$ by the same bounded perturbation
+argument, since $\widetilde D^{\,k}(u)-u=Nu+O(1)$ for fixed $k$. Write $T_b(v)=v+b$ and
+$\widetilde f=\widetilde L_u$. Iterating \eqref{exact} gives
+\[
+ \widetilde f^{\,m^k}=\widetilde L_{u+N\beta}
+ =T_{N\beta}\circ\widetilde f,\qquad
+ \widetilde f^{\,N}=T_{N\beta}.
+\]
+Cancellation holds because $\widetilde f$ is a homeomorphism.
+The map $U=T_{-q\beta}\circ\widetilde f^{\,q}$ commutes with integer
+translations and $U^{N/q}=\id$. It must be the identity.
+
+Indeed, a finite-order homeomorphism of $\R^n$ with bounded displacement
+is trivial by Newman's theorem \cite{newman,pardon}. All its finitely many
+powers have bounded displacement. Conjugating the entire finite action by
+$z\mapsto \lambda z$ makes these displacements uniformly as small as
+desired on a fixed unit ball. Newman's theorem forces that action to be
+trivial. The displacement of $U$ is bounded by periodicity. The integer translation in $U$ commutes with
+$\widetilde f$ because a lift of a map inducing $I$ commutes with every
+deck translation.
+\end{proof}
+
+\pa{The remaining difficulty.}
+Equation \eqref{iterate} puts the $m^j$-th powers in $\mathcal L$.
+We need compact control of \emph{all} integer powers, uniformly as the
+allowed periods of our approximating translations grow.
+
+\newpage
+\section{From sparse powers to all iterates}
+\begin{lemma}\label{digits}
+Fix an odd prime $p\nmid m$ and put $s=v_p(m^{p-1}-1)$, the exponent
+of $p$ in $m^{p-1}-1$. For $\ell>s$, every residue modulo $q=p^\ell$
+is a sum of at most $p^s$ powers of $m$, allowing repetitions and $m^0$.
+\end{lemma}
+\begin{proof}
+Set $b=m^{p-1}$. Fermat's theorem gives $s\ge1$. By the binomial expansion
+$v_p(b^{p^j}-1)=s+j$ inductively, since raising $1+p^t w$ with $t\ge1$
+and $p\nmid w$ to the $p$th power increases the valuation of its difference
+from $1$ by exactly one. Thus $b$ has order $p^{\ell-s}$ modulo $q$. Its
+powers run through all residues congruent to $1$ modulo $p^s$. For a
+residue $r$, take $1\le c\le p^s$ with $c\equiv r\bmod p^s$. Then $r$
+is $c-1$ copies of $1$ plus the residue $r-c+1$.
+\end{proof}
+
+\pa{For left alternativity, two powers suffice.}
+Take $m=2$ and $p=3$. Powers of $4$ cover the residues congruent to
+$1$ modulo $3$, so powers of $2$ cover all units modulo $3^\ell$.
+A multiple of $3$ is $1$ plus a unit. For example, modulo $27$ one has
+$12\equiv 1+2^{13}$. Thus the twelfth iterate of a row whose period
+divides $27$ is a product of just two rows. In symbols,
+\[
+ L_x^{27}=\id\quad\Longrightarrow\quad
+ L_x^{12}=L_x^{\,1+2^{13}}=L_x\circ L_{D^{13}(x)} .
+\]
+
+\begin{lemma}\label{compact}
+There are $a\in\T^n$, a lift $\widetilde f$ of $f=L_a$ and a vector
+$\alpha\in\R^n$ such that $(m^j\alpha\bmod\Z^n)_{j\ge0}$ is dense,
+all powers of $f$ lie in one compact subset of $\operatorname{Homeo}(\T^n)$,
+and for some $C<\infty$
+\begin{equation}
+ \norm{\widetilde f^{\,i}(v)-v-i\alpha}\le C
+ \qquad(i\in\Z,\ v\in\R^n). \label{bounded}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $\alpha$ by concatenating all nonempty finite words on the alphabet
+$\{0,\ldots,m-1\}^n$ as simultaneous base-$m$ digits. Shifting the
+digits visits every basic box. Take $\beta_\ell\in p^{-\ell}\Z^n$ tending
+to $\alpha$, and $u_\ell$ as in Lemma~\ref{period}. Write
+$\widetilde f_\ell=\widetilde L_{u_\ell}$. With $B_0=\sup\norm{P}$, its
+$q=p^\ell$ successive displacements differ from $u_\ell$ by at most $B_0$
+each. Their average is $\beta_\ell$, so $\norm{u_\ell-\beta_\ell}\le B_0$.
+Pass to a subsequence $u_\ell\to u$. Put $a=u\bmod\Z^n$ and
+$\widetilde f=\widetilde L_u$.
+
+On the torus, $f_\ell^q=\id$. By Lemma~\ref{digits} and
+\eqref{iterate}, every integer power of every $f_\ell$ for $\ell>s$
+lies in the compact union of products of at most $p^s$ members of
+$\mathcal L$. This passes to each fixed power of $f$
+by continuity of composition and inversion. The displacement of any lift
+of such a product has oscillation at most $2p^s B_0$, by summing the
+successive displacements. For $A_i(v)=\widetilde f_\ell^{\,i}(v)-v$,
+telescoping gives
+\[
+ \frac1q\sum_{t=0}^{q-1} A_i(\widetilde f_\ell^{\,it}(v))
+    =\frac{\widetilde f_\ell^{\,iq}(v)-v}{q}=i\beta_\ell .
+\]
+Thus $\norm{A_i(v)-i\beta_\ell}\le2p^s B_0$. Taking the limit proves
+\eqref{bounded}, with the same constant for every $i$.
+\end{proof}
+
+\newpage
+\section{Recovering a torus of translations}
+Let $G$ be the closure of $\{f^i:i\in\Z\}$ in the homeomorphism group
+with the uniform topology. By Lemma~\ref{compact} it is a compact abelian
+group. We show that $f$ is conjugate to translation by $\alpha$.
+
+\pa{An equivariant map.}
+Consider the averages
+\[
+ H_N(v)=\frac1N\sum_{i=0}^{N-1}\big(\widetilde f^{\,i}(v)-i\alpha\big).
+\]
+The differences $H_N-\id$ are periodic and bounded by \eqref{bounded}.
+They are equicontinuous. Indeed the iterates of $f$ lie in a compact
+family. If two points are sufficiently close, the short segment joining
+them is sent by every iterate into a ball of arbitrarily small radius
+below the injectivity radius. Lifting the segment gives the same uniform
+control upstairs. Arzel\`a--Ascoli gives a subsequential limit $H$ with
+$H(v+k)=H(v)+k$ for $k\in\Z^n$. Telescoping yields
+\[
+ H_N(\widetilde f(v))-H_N(v)
+ =\alpha+\frac{\widetilde f^{\,N}(v)-v-N\alpha}{N}.
+\]
+Consequently the induced $h:\T^n\to\T^n$ is homotopic to the identity
+and $h(fz)=h(z)+\alpha$. By density of the powers in $G$,
+\begin{equation}
+ h(gz)=h(z)+\rho(g),\qquad \rho(g)=h(g0)-h(0). \label{rho}
+\end{equation}
+This defines a continuous homomorphism onto $\T^n$ since its image is
+compact and contains all the $m^j\alpha$.
+
+\pa{The action is transitive.}
+Fix $\varepsilon>0$ sufficiently small. The map $\rho$ is open, since
+it is a quotient map by compactness and
+$\rho^{-1}(\rho(W))=W\ker\rho$ is open for open $W\subset G$. Thus in any neighbourhood of the identity
+there are $g_1,\ldots,g_n$ with $\rho(g_i)=\delta e_i$ for a common
+sufficiently small $\delta>0$ and standard basis $e_i$. Choose lifts
+$U_i$ within $\varepsilon$ of the identity. By uniform continuity of $H$
+and \eqref{rho}, we can ensure
+\[
+             H(U_i v)=H(v)+\delta e_i
+\]
+exactly, since the possible integer discrepancy has norm less than one.
+The $U_i$ commute, since $U_iU_j$ and $U_jU_i$ differ by a deck
+translation and applying $H$ shows it is zero.
+
+For a fixed $v$ form the lattice of orbit points
+$V(k)=U_1^{k_1}\cdots U_n^{k_n}v$, $k\in\Z^n$.
+Then $H(V(k))=H(v)+\delta k$, so $V(k)-\delta k$ is bounded. Extend
+$V$ by multilinear interpolation on unit cubes. The extension still
+differs from $\delta\id$ by a bounded amount, hence is onto $\R^n$.
+Adjacent vertices differ by at most $\varepsilon$. Every point in a cube's
+image is therefore within $n\varepsilon$ of an orbit vertex, by convexity.
+Projecting and letting $\varepsilon$ decrease to zero shows that the
+compact $G$-orbit of every point is the whole torus.
+
+\newpage
+\section{Identifying the operation}
+\pa{The coordinate map is one-to-one.}
+Evaluation $E_0:G\to\T^n$, $g\mapsto g0$, is onto. A member of $G$
+fixing $0$ fixes its entire orbit by commutativity, so $E_0$ is injective.
+Compactness makes it a homeomorphism. In particular $G$ is connected
+and locally path connected. By \eqref{rho}, $\rho$ is homotopic to $E_0$,
+hence induces an isomorphism on fundamental groups.
+
+For any continuous character $\chi:G\to\T$ there is an integer row
+vector $b$ such that $\chi-b\rho$ induces zero on fundamental groups.
+It therefore lifts to a continuous real function vanishing at the group
+identity. Its additive defect is integer-valued and continuous on the
+connected space $G\times G$, hence zero. A homomorphism from a compact
+group to $\R$ is zero. Thus every character factors through $\rho$.
+Since characters separate points of compact abelian groups
+\cite[Theorem 7.2.3]{hochman}, $\rho$ is injective. Equation \eqref{rho}
+and the evaluation homeomorphism now give that $h$ is a homeomorphism.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Take $a,f$ as in Lemma~\ref{compact} and compute in torus coordinates.
+By \eqref{iterate},
+\[
+ h(D^j a)=h(a)+(m^j-1)\alpha,\qquad
+ h(L_{D^j a}y)=h(y)+m^j\alpha .
+\]
+Thus $(D^j a)$ is dense by the choice of $\alpha$ and invertibility of $h$. Subtracting
+the two identities and using continuity in the first input gives
+\[
+ h(F(x,y))=h(x)+h(y)+\alpha-h(a)\qquad(x,y\in\T^n).
+\]
+Replacing $h$ by $h+\alpha-h(a)$ gives condition 3. Condition 3 implies
+condition 2, which implies $E=mI$ and $\deg D=m^n$. Lemma~\ref{mat}
+provides the remaining implication.
+\end{proof}
+
+\begin{corollary}\label{la}
+Every continuous left-alternative operation on $\T^n$ of nonzero
+degree in each variable is conjugate to addition. In particular every
+continuous left-alternative quasigroup on $\T^n$ is an abelian group.
+\end{corollary}
+\begin{proof}
+For $m=2$, \eqref{matrices} gives $B^2=B$ and
+$A(A+B)=A+BA$. Nonzero degrees make $A,B$ invertible over $\Q$.
+Hence $B=I$, then $A^2=A$ gives $A=I$. In a quasigroup, each partial map
+is bijective, hence a homeomorphism by compactness.
+\end{proof}
+
+\pa{Regularity.}
+In the maximal degree case, if $F$ is $C^r$, $r\ge1$, so is the conjugacy and its inverse.
+Let $\mu$ be the invariant probability obtained by pulling back Haar
+measure under the final conjugacy $h$, with lift $H=\id+b$ for periodic $b$.
+The lift identity $H(\widetilde L_u(v))=H(u)+H(v)+k$ has constant integer
+$k$. Integration in $v$ cancels the two integrals of $b$, so $H(u)$ equals
+$\int(\widetilde L_u(v)-v)\dd\mu(v)-k$. This is $C^r$. Since $h$ has degree
+one, it has full rank somewhere by Sard's theorem. Differentiating
+$h(L_x y)=h(x)+h(y)$ in $y$ propagates full rank everywhere by transitivity.
+
+\newpage
+\section{Can the diagonal determine every product?}
+The square map need not retain enough information in general. The
+retraction on page 2 and the first projection have the same diagonal
+$D=\id$, yet one is associative and the other is not. At maximal degree
+the answer changes.
+
+\begin{theorem}\label{recon}
+Let $D:\T^n\to\T^n$ be continuous of degree $m^n$. It occurs as
+$x\mapsto L_x^{m-1}(x)$ for a continuous operation satisfying \eqref{pow}
+if and only if it is topologically conjugate to multiplication by $m$.
+In that event exactly $(m-1)^n$ such operations have this prescribed $D$.
+In particular, at $m=2$ the squaring map determines the entire operation.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{main}, any such operation is addition in coordinates
+$h$ homotopic to the identity, with $hD=mh$. Conversely, given any
+conjugacy, pull back addition through it. Its induced matrix lies in
+$\operatorname{GL}(n,\Z)$, so postcomposing with the inverse matrix makes
+the conjugacy homotopic to the identity without changing the product.
+
+Fix one such $h$. For any other normalised conjugacy $h'$, the map
+$h'h^{-1}$ commutes with multiplication by $m$ and has a lift
+$v\mapsto v+b(v)$ with $b$ periodic. Thus $b(mv)-m b(v)=k$ for a
+constant $k\in\Z^n$. Iterating and using boundedness gives
+$b(v)=-k/(m-1)$. The possibilities are exactly $h'=h+t$ where
+$(m-1)t=0$ on the torus. The induced products
+\[
+           F_t(x,y)=h^{-1}\big(h(x)+h(y)+t\big)
+\]
+are distinct as $t$ varies, and every such $t$ works.
+\end{proof}
+
+\pa{Reconstruction from the diagonal.}
+Suppose $D_*=mI$, choose a lift
+$\widetilde D(v)=mv+b(v)$, and put $M=\sup\norm b$. The familiar
+semiconjugacy construction for torus maps \cite{boyland,das} reads
+\begin{equation}
+ K(v)=\lim_{j\to\infty}m^{-j}\widetilde D^{\,j}(v),
+ \qquad
+ \norm{K(v)-m^{-j}\widetilde D^{\,j}(v)}
+ \le \frac{M}{(m-1)m^j}. \label{limit}
+\end{equation}
+The successive differences are $m^{-j-1}b(\widetilde D^j(v))$, proving
+uniform convergence and the bound. We have $K\widetilde D=mK$ and
+$K(v+z)=K(v)+z$ for $z\in\Z^n$. When a compatible law exists,
+the induced map $\kappa$ is a homeomorphism. Indeed the same bounded
+periodic calculation applied to $\kappa h^{-1}$ makes it a translation,
+without assuming injectivity of $\kappa$.
+
+For $m=2$ the answer is therefore
+\[
+ \boxed{\displaystyle F(x,y)=\kappa^{-1}\big(\kappa(x)+\kappa(y)\big).}
+\]
+The bound in \eqref{limit} controls the coordinate map. An error bound
+after inversion also requires a modulus of continuity for $\kappa^{-1}$.
+
+\pa{A diagnostic.}
+Suppose $D_*=mI$ and $\kappa$ collapses two distinct points. Then no
+continuous operation satisfying \eqref{pow} can have $D$ as its specified
+power map. If $\kappa$ is injective, it is onto by degree and pulling back
+addition gives one such law.
+
+\newpage
+\section{The circle and the point at infinity}
+\begin{corollary}\label{circle}
+A continuous left-alternative operation on the circle is conjugate to
+addition if and only if some $L_a$ moves every point of the circle.
+\end{corollary}
+\begin{proof}
+Nonidentity translations of a group have no fixed points. Conversely,
+if $L_a$ has none, the displacement of a lift avoids the integers.
+By connectedness it lies in an interval between consecutive integers.
+Thus $L_a$ has degree $B=1$. By \eqref{matrices}, $A^2=A$.
+
+If $A=0$, a lift $\widetilde L_u(v)$ is periodic in $u$ and satisfies
+$\widetilde L_u(v+1)=\widetilde L_u(v)+1$. The integer
+$\widetilde L_u^2(v)-\widetilde L_{\widetilde L_u(u)}(v)$ is constant.
+Subtracting it from the lift makes the difference zero, by the two
+periodicity rules. All dyadic iterates of the adjusted lift of $L_a$
+are then rows of the same lifted family, so their displacements are
+uniformly bounded. Yet the displacement of that lifted row has constant
+sign and is bounded away from zero, forcing at least linear growth.
+Thus $A=1$, and Theorem~\ref{main} applies.
+\end{proof}
+
+\pa{Three projective identities.}
+Write $P(t)=[\sin(\pi t):\cos(\pi t)]$ for $t\in\T$. This identifies
+the real projective line with a circle. The points $0,\infty$ correspond
+to $0,1/2$. Negation and reciprocal correspond to $-t$ and $1/2-t$.
+Suppose a continuous left-alternative product satisfies
+\[
+ x*0=x,\qquad x*(-x)=0,\qquad x*(1/x)=\infty .
+\]
+The first two conditions give $A=1$ and $A-B=0$. Thus in angle
+coordinates the product is $h^{-1}(h(t)+h(u))$, where $h(0)=0$.
+The second rule says $h$ is odd. The third then says
+$h(t+1/2)=h(t)+1/2$, since $h(1/2)$ is the nonzero element of order
+two. Conversely these symmetries suffice.
+
+For example $h(t)=t+\epsilon\sin(4\pi t)$ with
+$0<|\epsilon|<1/(4\pi)$ gives an analytic law different from ordinary
+angle addition. $h$ fixes $1/4$ but moves $1/8$, so the sum of $1/8$
+with itself changes. Thus the rules force a group, while leaving
+freedom in the choice of scale.
+
+\pa{When the tangent formula is forced.}
+If every row is rational in projective coordinates, its inverse is
+another row, hence rational. Degrees multiply under composition, so
+each has degree one. For finite $x\ne0$ the images of $0,-x,1/x$
+determine that fractional linear map. Continuity fills the exceptions.
+Alternatively, the diagonal $D(x)=2x/(1-x^2)$ alone, together with
+continuity and left alternativity, forces the same result by
+Theorem~\ref{recon}. In homogeneous coordinates the product is
+\[
+                 [a:b]*[c:d]=[ad+bc:bd-ac].
+\]
+Indeed the right side adds the two angles and has the prescribed
+diagonal. For finite inputs it is $(x+y)/(1-xy)$, with a zero denominator
+giving the projective point at infinity. For instance,
+\[
+ 100*0.01=\infty,\qquad \infty*1=-1,\qquad \infty*\infty=0.
+\]
+This operation changes ordinary addition. The reciprocal at zero is the
+coordinate swap $[a:b]\mapsto[b:a]$. Zero still has no multiplicative
+inverse in a field.
+
+\newpage
+\section{A shorter proof on the circle}
+There is a direct way to see the mechanism of Theorem~\ref{main} in one
+dimension. It avoids the periodic approximations and the compact group
+argument. Assume $A=B=1$. As at the start of Section 3, each $L_x$ is
+an orientation-preserving homeomorphism. The iterates $L_x^{m^j}$ all
+belong to the same equicontinuous family.
+
+\pa{Choose a single row.}
+For an increasing degree-one lift $U$ let $\tau(U)$ be the limit of
+$(U^k(t)-t)/k$ as $k\to\infty$. To see that it exists, the maximum and
+minimum of $U^k(t)-t$ differ by at most one, by monotonicity and
+periodicity. The maxima are subadditive and the minima superadditive,
+so their ratios to $k$ have a common limit. In particular
+\[
+                  |U^k(t)-t-k\tau(U)|\le1
+\]
+for all integer $k$, including negative $k$ by substitution. For
+$U=\widetilde L_u$ the limit is continuous in $u$ by the uniform $1/k$
+error, and increases by one when $u$ is replaced by $u+1$. Thus some
+$f=L_a$ has a lift $U$ with $\tau(U)=\alpha$ whose multiples
+$m^j\alpha$ are dense modulo one. In particular $\alpha$ is irrational.
+
+\pa{Straighten this row.}
+The classical rotation construction (see \cite[\S14]{milnor}) sets
+\[
+                   H(t)=\sup_{k\in\Z}\big(U^k(t)-k\alpha\big).
+\]
+The bound above makes $H$ finite. It is nondecreasing,
+$H(t+1)=H(t)+1$, and $H(Ut)=H(t)+\alpha$. Its image contains a translate
+of $\Z+\alpha\Z$ and hence is dense. A jump would omit an open interval,
+so $H$ is continuous.
+
+If the induced circle map $h$ collapses a nontrivial closed interval $J$,
+its preimages $f^{-m^j}(J)$ lie in different fibres, since $\alpha$ is
+irrational. They are disjoint intervals and their lengths tend to zero.
+Yet $f^{m^j}$ sends them onto the same $J$. This contradicts
+equicontinuity. Thus $h$ is a homeomorphism.
+
+\pa{Read off the other rows.}
+The map $f$ adds $\alpha$ in the $h$ coordinate. After shifting
+that coordinate so that $h(a)=\alpha$, equation \eqref{iterate} reads
+\[
+          h(D^j a)=m^j\alpha,\qquad
+          h(F(D^j a,y))=m^j\alpha+h(y).
+\]
+The first inputs are dense. Continuity gives $h(F(x,y))=h(x)+h(y)$
+for all $x,y$. In particular, for three arbitrary points,
+\[
+ h((x*y)*z)=h(x)+h(y)+h(z)=h(x*(y*z)).
+\]
+Injectivity gives full associativity. \hfill$\square$
+
+\pa{The role of compactness.}
+The family of translations is uniformly equicontinuous because $F$
+is continuous on a compact product. The single power identity keeps
+a sequence of arbitrarily high iterates in this family. That prevents
+the change of coordinate from losing any interval of information.
+
+\newpage
+\section{Context and references}
+\pa{What topology contributes.}
+Ormes and Vojt\v{e}chovsk\'y \cite{ormes} show that in the free
+one-generator groupoid with both alternative laws, powers are
+unambiguous only through the fifth power. Kiechle \cite[\S2]{kiechle}
+treats left power alternativity, which imposes relations among all powers.
+Here one exponent suffices under the topological hypotheses. The diagonal
+condition is essential, as the retraction example shows.
+
+\pa{Relation to previous methods.}
+Nagy and Strambach \cite[\S\S18, 20]{nagy} study topological loops in
+settings that include hypotheses on the group generated by translations.
+Our proof starts without division or an identity and derives the needed
+compactness for a single row. For a general treatment of rotation
+morphisms of finite actions, see Mundet i Riera \cite[Theorem 4.1]{mundet}.
+The limit in \eqref{limit} is a standard construction. The role of the
+power identity here is to force that semiconjugacy to be invertible at
+maximal degree.
+
+\pa{Verification.}
+This AI-assisted draft is open for review. The
+\href{https://github.com/michaelelliot/axiom-zero}{Lean 4 project}
+checks Theorem~\ref{main} using winding matrices and a different
+conjugacy argument. The companion note details the scope of verification
+and prior work. Priority remains open.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{4pt}
+\bibitem{boyland} P. Boyland, \emph{Semiconjugacies to angle-doubling},
+\href{https://arxiv.org/abs/math/0411292}{arXiv:math/0411292} (2004).
+\bibitem{das} S. Das and J. Yorke, \emph{Indestructible dynamics of torus maps},
+\href{https://arxiv.org/abs/1512.03171}{arXiv:1512.03171} (2015).
+\bibitem{hochman} M. Hochman, \href{https://math.huji.ac.il/~mhochman/courses/ergodic-theory-2017/notes.pdf}{\emph{Notes on ergodic theory}}, lecture notes, 2017, Theorem 7.2.3.
+\bibitem{kiechle} H. Kiechle, \href{https://emis.de/ft/27481}{\emph{Relatives of K-loops: Theory and examples}}, Comment. Math. Univ. Carolin. \textbf{41} (2000), 301--323.
+\bibitem{milnor} J. Milnor, \href{https://www.math.stonybrook.edu/~jack/DYNOTES/dn14.pdf}{\emph{Degree one circle maps}}, dynamics notes, Chapter IV, \S14.
+\bibitem{mundet} I. Mundet i Riera, \emph{Discrete degree of symmetry of manifolds},
+\href{https://arxiv.org/abs/2112.05599}{arXiv:2112.05599} (2021).
+\bibitem{nagy} P. T. Nagy and K. Strambach, \href{https://doi.org/10.1515/9783110900583}{\emph{Loops in Group Theory and Lie Theory}}, de Gruyter, Berlin, 2002.
+\bibitem{newman} M. H. A. Newman, \emph{A theorem on periodic transformations of spaces},
+Quart. J. Math. Oxford Ser. \textbf{2} (1931), 1--8.
+\bibitem{ormes} N. Ormes and P. Vojt\v{e}chovsk\'y, \href{https://dml.cz/handle/10338.dmlcz/119636}{\emph{Powers and alternative laws}}, Comment. Math. Univ. Carolin. \textbf{48} (2007), 25--40.
+\bibitem{pardon} J. Pardon, \emph{Totally disconnected groups (not) acting on two-manifolds},
+\href{https://arxiv.org/abs/1811.08748}{arXiv:1811.08748} (2018), p.~2.
+\end{thebibliography}
+\endgroup
+\end{document}
