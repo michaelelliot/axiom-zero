@@ -10,6 +10,12 @@ Let the underlying space be a nonempty finite product of circles of period 1, in
 
 The main equivalence in `TorusProof.Winding.torus_rigidity` says that the degree of D exceeds m^(n−1) precisely when a homeomorphism homotopic to the identity changes F into ordinary addition. There are no hidden assumptions about division, existence of a unit, differentiability, compact transformation groups, dense orbits, or fixed points in that theorem. Inspect the expanded statement in the transcript. Auxiliary results earlier in the dependency graph take further hypotheses, all supplied for this theorem.
 
+## Automated verification
+
+The [Lean proofs workflow](.github/workflows/lean.yml) runs on pushes and pull requests. To start a fresh check, open [Actions → Lean proofs](https://github.com/michaelelliot/axiom-zero/actions/workflows/lean.yml) and select **Run workflow**.
+
+Each run builds the `Torus` import graph from source with the pinned toolchain and checks that every Lean file under `Torus/` was included. It runs `Audit.lean` against the new build, then uses Lean’s bundled `leanchecker` to replay the compiled project declarations. The run summary reports the audit counts. Open the replay step to see each module.
+
 ## Recheck on macOS or Linux
 
 Prerequisites are Git, [elan](https://github.com/leanprover/elan) with its Lean and Lake commands on your PATH, internet access for the first build and space for Mathlib. The independent source rebuild also needs Python 3.9 or later and uses its standard library. Run the following commands from a fresh checkout.
@@ -18,13 +24,14 @@ Prerequisites are Git, [elan](https://github.com/leanprover/elan) with its Lean 
 shasum -a 256 -c SHA256SUMS
 lake env lean --version
 lake exe cache get
-lake build Torus
-lake env lean Audit.lean
+lake build +Torus
+lake env lean -DwarningAsError=true Audit.lean
+LEAN_NUM_THREADS=1 lake env leanchecker -v Torus
 ```
 
 The toolchain file selects Lean 4.35.0-rc3. The cache command fetches precompiled Mathlib artifacts and may be skipped at the cost of a larger source build. Keep the supplied manifest and toolchain. Updating them changes the experiment. If the cache is unavailable, the dependencies must be built from source. Commands above describe the public Git-based build path.
 
-For a second pass that ignores the Torus project's existing compiled modules, run
+For an optional source rebuild that ignores the Torus project's existing compiled modules, run
 
 ```sh
 RECHECK_JOBS=2 lake env python3 recheck.py

@@ -1,5 +1,7 @@
 # Axiom Zero
 
+[![Lean proofs](https://github.com/michaelelliot/axiom-zero/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/michaelelliot/axiom-zero/actions/workflows/lean.yml)
+
 **When does a rule for two equal inputs determine how every pair combines?**
 
 Start with a circle. Pick any continuous way to combine two points, written $x \star y$. Suppose there is a point that acts as a two-sided identity. Ask for just one grouping rule, called *left alternativity*.
