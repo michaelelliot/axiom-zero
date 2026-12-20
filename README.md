@@ -4,6 +4,8 @@
 
 **When does a rule for two equal inputs determine how every pair combines?**
 
+**[Explore it yourself](https://michaelelliot.github.io/axiom-zero/)** · Unroll the torus and try two clock rules that agree on every double.
+
 Start with a circle. Pick any continuous way to combine two points, written $x \star y$. Suppose there is a point that acts as a two-sided identity. Ask for just one grouping rule, called *left alternativity*.
 
 $$
