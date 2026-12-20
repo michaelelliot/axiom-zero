@@ -1,0 +1,57 @@
+name: Lean proofs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, audit and replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned toolchain and build Torus
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          auto-config: 'false'
+          use-mathlib-cache: 'true'
+          # Rebuild project proofs on every run. Only reuse upstream Mathlib artifacts.
+          use-github-cache: 'false'
+          build: 'true'
+          build-args: '+Torus'
+
+      - name: Check that Torus imports every proof module
+        run: |
+          while IFS= read -r -d '' source; do
+            if [[ ! -f ".lake/build/lib/lean/${source%.lean}.olean" ]]; then
+              echo "::error file=$source::Module missing from the Torus import graph"
+              exit 1
+            fi
+          done < <(find Torus -name '*.lean' -print0)
+
+      - name: Audit transitive axiom dependencies
+        run: |
+          lake env lean -DwarningAsError=true Audit.lean | tee "$RUNNER_TEMP/lean-audit.log"
+          result=$(grep '^PASS\. Scanned ' "$RUNNER_TEMP/lean-audit.log")
+          printf '### Lean axiom audit\n\n%s\n' "$result" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Replay compiled proofs with Lean's kernel
+        env:
+          # Each worker loads a Mathlib environment.
+          LEAN_NUM_THREADS: '1'
+        run: lake env leanchecker -v Torus
